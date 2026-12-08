@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2212%22%20fill%3D%22%230b1f3a%22/%3E%3Cpath%20d%3D%22M36%206%20L16%2036%20H30%20L26%2058%20L48%2026%20H34%20Z%22%20fill%3D%22%23f0b35a%22%20stroke%3D%22%23ffd98a%22%20stroke-width%3D%222%22%20stroke-linejoin%3D%22round%22/%3E%3C/svg%3E">
+<title>Formulir Pembobotan Parameter Keparahan Petir (AHP)</title>
+<style>
+  :root { --ink:#1d1d1f; --muted:#5c6370; --line:#d9d9de; --acc:#1f4e79; --bg:#f8fafc; --ok:#15803d; --bad:#b91c1c; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:"Times New Roman", Times, serif; color:var(--ink); background:#fff; font-size:16px; line-height:1.5; }
+  header { background:linear-gradient(118deg,#0b1f3a 0%,#1f4e79 52%,#2b7a8c 100%); color:#fff; padding:16px 28px; position:sticky; top:0; z-index:20; box-shadow:0 4px 14px rgba(11,31,58,.18); }
+  header .eyebrow { font-size:12px; letter-spacing:.18em; text-transform:uppercase; color:#f7d28f; font-weight:bold; }
+  header h1 { font-size:21px; margin:6px 0; }
+  header p { margin:0; color:#dbe9f6; font-size:14px; }
+  main { max-width:900px; margin:0 auto; padding:18px 22px 40px; }
+  details.panduan { background:#f0f7ff; border:1px solid #cde0f5; border-radius:8px; padding:10px 16px; margin-bottom:16px; }
+  details.panduan summary { cursor:pointer; font-weight:bold; color:var(--acc); }
+  section.blok { border:1px solid var(--line); border-radius:10px; padding:16px 18px; margin-bottom:16px; background:#fff; }
+  section.blok h2 { font-size:18px; color:#0b1f3a; margin:0 0 6px; }
+  section.blok p.small { font-size:14px; color:var(--muted); margin:4px 0 10px; }
+  table { width:100%; border-collapse:collapse; font-size:15px; }
+  th, td { border-bottom:1px solid var(--line); padding:7px 6px; text-align:left; vertical-align:middle; }
+  th { background:var(--bg); color:#0b1f3a; }
+  input[type=number], input[type=text], select { font-family:inherit; font-size:15px; padding:5px 7px; border:1px solid #b8c2cc; border-radius:6px; }
+  input.poin { width:90px; }
+  .total { font-weight:bold; margin-top:8px; }
+  .ok { color:var(--ok); font-weight:bold; }
+  .bad { color:var(--bad); font-weight:bold; }
+  .cards { display:grid; grid-template-columns:repeat(auto-fit,minmax(170px,1fr)); gap:10px; margin-top:12px; }
+  .card { border:1px solid var(--line); border-radius:8px; padding:8px 10px; background:var(--bg); }
+  .card .lbl { font-size:13px; color:var(--muted); }
+  .card .num { font-size:20px; font-weight:bold; color:#0b1f3a; }
+  .err { background:#fdecec; border:1px solid #f5b5b5; color:var(--bad); border-radius:6px; padding:8px 12px; margin:10px 0; display:none; }
+  button { font-family:inherit; font-size:15px; padding:8px 18px; border:none; border-radius:999px; color:#fff; font-weight:bold; background:linear-gradient(90deg,#0b1f3a,#2b7a8c); cursor:pointer; margin-right:8px; }
+  button.ghost { background:#fff; color:var(--acc); border:1px solid var(--acc); }
+  textarea { width:100%; min-height:70px; font-family:inherit; font-size:15px; padding:6px; border:1px solid #b8c2cc; border-radius:6px; }
+  .scale-note { font-size:13px; color:var(--muted); }
+  ol li, ul li { margin:4px 0; }
+  @media (max-width:640px) { th, td { font-size:13px; } }
+</style>
+</head>
+<body>
+<header>
+  <div class="eyebrow">Penelitian Disertasi · Program Doktor Informatika</div>
+  <h1>Formulir Pembobotan Parameter Keparahan Petir (AHP)</h1>
+  <p>Critical-Event Age of Information · Universitas Telkom</p>
+</header>
+
+<main>
+  <details class="panduan" open>
+    <summary>Panduan pengisian (baca sebelum mulai)</summary>
+    <ol>
+      <li><b>Tujuan.</b> Formulir ini meminta penilaian Anda tentang seberapa penting setiap parameter sambaran petir dalam menentukan prioritas peringatan dini. Tidak ada jawaban benar atau salah.</li>
+      <li><b>Empat parameter.</b> <b>I</b> = arus puncak sambaran balik (kA, rentang 20–150). <b>D</b> = jarak sambaran dari pusat area proteksi (km, rentang 0–50). <b>N</b> = kepadatan sambaran bergulir dalam 300 s. <b>T</b> = selang waktu antarsambaran (s, rentang 0–60).</li>
+      <li><b>Bagian C (alokasi poin).</b> Bagikan tepat 100 poin. Parameter yang lebih penting mendapat poin lebih besar.</li>
+      <li><b>Bagian D (perbandingan berpasangan).</b> Untuk setiap pasangan, pilih parameter mana yang lebih penting, lalu pilih tingkat kepentingannya dari 1 (sama penting) sampai 9 (mutlak lebih penting). Jawaban Anda harus saling konsisten. Layar akan menampilkan nilai <i>Consistency Ratio</i> (CR) secara langsung. CR di bawah 0,10 berarti konsisten.</li>
+      <li><b>Jika CR melebihi 0,10.</b> Tinjau kembali pasangan yang bertentangan, misalnya jika I lebih penting dari D, D lebih penting dari N, tetapi N lebih penting dari I. Anda boleh mengubah jawaban sampai CR turun.</li>
+      <li><b>Bagian E (skenario).</b> Pilih kelas keparahan Low, Medium, atau High untuk setiap skenario. Anggap parameter lain tetap.</li>
+      <li><b>Mengirim.</b> Setelah seluruh bagian terisi dan total poin tepat 100, klik <b>Buat berkas jawaban</b>. Simpan berkas CSV yang dihasilkan dan kirimkan kepada peneliti.</li>
+    </ol>
+    <p class="scale-note">Skala 1–9: 1 sama penting, 3 sedikit lebih penting, 5 jelas lebih penting, 7 sangat jelas lebih penting, 9 mutlak lebih penting. Nilai 2, 4, 6, 8 adalah nilai antara.</p>
+  </details>
+
+  <form id="form" autocomplete="off">
+
+    <section class="blok">
+      <h2>A. Profil Responden</h2>
+      <p class="small">Data bersifat anonim. Gunakan kode, bukan nama lengkap.</p>
+      <table>
+        <tr><th style="width:38%">Kode responden (wajib)</th><td><input type="text" id="kode" required placeholder="contoh: P01"></td></tr>
+        <tr><th>Bidang keahlian utama</th><td>
+          <select id="bidang">
+            <option value="">— pilih —</option>
+            <option>Fisika atmosfer / petir</option>
+            <option>Proteksi petir (IEC 62305)</option>
+            <option>Meteorologi / klimatologi</option>
+            <option>Sistem peringatan dini</option>
+            <option>Lainnya</option>
+          </select></td></tr>
+        <tr><th>Lama pengalaman di bidang petir (tahun)</th><td><input type="number" id="pengalaman" min="0" max="80" step="1"></td></tr>
+        <tr><th>Institusi (opsional)</th><td><input type="text" id="institusi"></td></tr>
+      </table>
+    </section>
+
+    <section class="blok">
+      <h2>B. Definisi Parameter</h2>
+      <table>
+        <tr><th>Kode</th><th>Parameter</th><th>Satuan</th><th>Rentang normalisasi</th><th>Arah bahaya</th></tr>
+        <tr><td><b>I</b></td><td>Arus puncak sambaran balik</td><td>kA</td><td>20–150</td><td>Makin besar makin berbahaya</td></tr>
+        <tr><td><b>D</b></td><td>Jarak sambaran dari pusat area proteksi</td><td>km</td><td>0–50</td><td>Makin dekat makin berbahaya</td></tr>
+        <tr><td><b>N</b></td><td>Kepadatan sambaran bergulir dalam 300 s</td><td>jumlah</td><td>0 sampai persentil ke-99</td><td>Makin padat makin berbahaya</td></tr>
+        <tr><td><b>T</b></td><td>Selang waktu antarsambaran berurutan</td><td>s</td><td>0–60</td><td>Makin pendek makin berbahaya</td></tr>
+      </table>
+    </section>
+
+    <section class="blok">
+      <h2>C. Alokasi Bobot Langsung (total 100 poin)</h2>
+      <table>
+        <tr><th>Parameter</th><th>Poin (0–100)</th></tr>
+        <tr><td>I (arus puncak)</td><td><input type="number" class="poin" id="pI" min="0" max="100" step="1"></td></tr>
+        <tr><td>D (jarak)</td><td><input type="number" class="poin" id="pD" min="0" max="100" step="1"></td></tr>
+        <tr><td>N (kepadatan)</td><td><input type="number" class="poin" id="pN" min="0" max="100" step="1"></td></tr>
+        <tr><td>T (selang waktu)</td><td><input type="number" class="poin" id="pT" min="0" max="100" step="1"></td></tr>
+      </table>
+      <div class="total">Total: <span id="totPoin">0</span> / 100 <span id="statPoin" class="bad"></span></div>
+    </section>
+
+    <section class="blok">
+      <h2>D. Perbandingan Berpasangan (skala Saaty)</h2>
+      <p class="small">Pilih parameter yang lebih penting di setiap pasangan, lalu tingkat kepentingannya (1–9). Layar akan menampilkan bobot dan CR secara langsung.</p>
+      <table id="tblPair">
+        <tr><th>No.</th><th>Pasangan</th><th>Lebih penting</th><th>Tingkat (1–9)</th></tr>
+      </table>
+      <div class="cards">
+        <div class="card"><div class="lbl">Bobot I (AHP)</div><div class="num" id="wI">–</div></div>
+        <div class="card"><div class="lbl">Bobot D (AHP)</div><div class="num" id="wD">–</div></div>
+        <div class="card"><div class="lbl">Bobot N (AHP)</div><div class="num" id="wN">–</div></div>
+        <div class="card"><div class="lbl">Bobot T (AHP)</div><div class="num" id="wT">–</div></div>
+        <div class="card"><div class="lbl">λ maks</div><div class="num" id="lam">–</div></div>
+        <div class="card"><div class="lbl">Consistency Ratio (CR)</div><div class="num" id="cr">–</div><div id="crStat" class="small"></div></div>
+      </div>
+    </section>
+
+    <section class="blok">
+      <h2>E. Penilaian Skenario Kejadian</h2>
+      <p class="small">Nilai parameter lain dianggap sama. Pilih L (Low), M (Medium), atau H (High).</p>
+      <table>
+        <tr><th>No.</th><th>Skenario</th><th>Kelas</th></tr>
+        <tr><td>S1</td><td>I = 30 kA, D = 45 km, N = rendah, T = 50 s</td><td><select class="kelas" id="s1"><option value="">—</option><option value="L">L</option><option value="M">M</option><option value="H">H</option></select></td></tr>
+        <tr><td>S2</td><td>I = 100 kA, D = 45 km, N = rendah, T = 50 s</td><td><select class="kelas" id="s2"><option value="">—</option><option value="L">L</option><option value="M">M</option><option value="H">H</option></select></td></tr>
+        <tr><td>S3</td><td>I = 30 kA, D = 5 km, N = rendah, T = 50 s</td><td><select class="kelas" id="s3"><option value="">—</option><option value="L">L</option><option value="M">M</option><option value="H">H</option></select></td></tr>
+        <tr><td>S4</td><td>I = 30 kA, D = 45 km, N = tinggi, T = 5 s</td><td><select class="kelas" id="s4"><option value="">—</option><option value="L">L</option><option value="M">M</option><option value="H">H</option></select></td></tr>
+        <tr><td>S5</td><td>I = 100 kA, D = 5 km, N = tinggi, T = 5 s</td><td><select class="kelas" id="s5"><option value="">—</option><option value="L">L</option><option value="M">M</option><option value="H">H</option></select></td></tr>
+      </table>
+    </section>
+
+    <section class="blok">
+      <h2>F. Komentar</h2>
+      <textarea id="catatan" placeholder="Masukan tentang definisi, rentang, atau cara pengklasifikasian (opsional)"></textarea>
+    </section>
+
+    <div class="err" id="err"></div>
+    <button type="button" id="btnKirim">Buat berkas jawaban</button>
+    <button type="button" class="ghost" id="btnReset">Kosongkan</button>
+  </form>
+
+  <section class="blok" id="hasil" style="display:none">
+    <h2>Berkas jawaban siap</h2>
+    <p class="small">Simpan berkas CSV berikut dan kirimkan kepada peneliti. Satu responden = satu baris.</p>
+    <button type="button" id="btnUnduh">Unduh jawaban (CSV)</button>
+    <button type="button" class="ghost" id="btnSalin">Salin baris CSV</button>
+    <pre id="pratinjau" style="white-space:pre-wrap;word-break:break-all;font-size:12px;background:var(--bg);padding:8px;border-radius:6px;margin-top:10px"></pre>
+  </section>
+
+  <footer style="font-size:13px;color:var(--muted);margin-top:18px">
+    Formulir ini berjalan sepenuhnya di peramban Anda. Jawaban tidak dikirim ke server mana pun. Terima kasih atas partisipasi Anda.
+  </footer>
+</main>
+
+<script>
+(function () {
+  const PAIRS = [
+    ['I','D'], ['I','N'], ['I','T'], ['D','N'], ['D','T'], ['N','T']
+  ];
+  const NAMA = { I: 'Arus puncak (I)', D: 'Jarak (D)', N: 'Kepadatan (N)', T: 'Selang waktu (T)' };
+  const RI4 = 0.90;
+  const $ = id => document.getElementById(id);
+
+  // Build pairwise table
+  const tbl = $('tblPair');
+  PAIRS.forEach((p, k) => {
+    const tr = document.createElement('tr');
+    tr.innerHTML =
+      `<td>${k + 1}</td>` +
+      `<td>${p[0]} vs ${p[1]}</td>` +
+      `<td><select class="dir" data-k="${k}">
+          <option value="">—</option>
+          <option value="L">${p[0]} lebih penting</option>
+          <option value="R">${p[1]} lebih penting</option>
+          <option value="E">Sama penting</option>
+        </select></td>` +
+      `<td><select class="lvl" data-k="${k}">
+          <option value="">—</option>
+          ${[1,2,3,4,5,6,7,8,9].map(v => `<option value="${v}">${v}</option>`).join('')}
+        </select></td>`;
+    tbl.appendChild(tr);
+  });
+
+  // Encode judgment as signed number: + means left more important, - means right
+  function encode(k) {
+    const dir = document.querySelector(`.dir[data-k="${k}"]`).value;
+    const lvl = parseInt(document.querySelector(`.lvl[data-k="${k}"]`).value, 10);
+    if (!dir) return null;
+    if (dir === 'E') return 1;
+    if (!lvl) return null;
+    return dir === 'L' ? lvl : -lvl;
+  }
+
+  // Matrix from judgments
+  function ahp(vals) {
+    const idx = { I: 0, D: 1, N: 2, T: 3 };
+    const A = [[1,1,1,1],[1,1,1,1],[1,1,1,1],[1,1,1,1]];
+    PAIRS.forEach((p, k) => {
+      const v = vals[k];
+      if (v === null) return;
+      const a = v >= 0 ? v : 1 / Math.abs(v);
+      A[idx[p[0]]][idx[p[1]]] = a;
+      A[idx[p[1]]][idx[p[0]]] = 1 / a;
+    });
+    const g = A.map(row => Math.pow(row.reduce((x, y) => x * y, 1), 1 / 4));
+    const sum = g.reduce((x, y) => x + y, 0);
+    const w = g.map(x => x / sum);
+    const Aw = A.map((row, i) => row.reduce((s, a, j) => s + a * w[j], 0));
+    const lam = Aw.reduce((s, x, i) => s + x / w[i], 0) / 4;
+    const CI = (lam - 4) / 3;
+    const CR = CI / RI4;
+    return { w, lam, CI, CR, complete: vals.every(v => v !== null) };
+  }
+
+  function refresh() {
+    const vals = PAIRS.map((_, k) => encode(k));
+    const hasil = ahp(vals);
+    const ids = ['wI','wD','wN','wT'];
+    if (hasil.complete) {
+      ids.forEach((id, i) => $(id).textContent = hasil.w[i].toFixed(3).replace('.', ','));
+      $('lam').textContent = hasil.lam.toFixed(3).replace('.', ',');
+      $('cr').textContent = hasil.CR.toFixed(3).replace('.', ',');
+      const ok = hasil.CR <= 0.10;
+      $('crStat').innerHTML = ok ? '<span class="ok">Konsisten (CR ≤ 0,10)</span>' : '<span class="bad">Tidak konsisten. Tinjau kembali jawaban pada Bagian D.</span>';
+    } else {
+      ids.forEach(id => $(id).textContent = '–');
+      $('lam').textContent = '–';
+      $('cr').textContent = '–';
+      $('crStat').textContent = 'Lengkapi semua pasangan untuk melihat CR.';
+    }
+  }
+
+  function refreshPoin() {
+    const t = ['pI','pD','pN','pT'].reduce((s, id) => s + (parseFloat($(id).value) || 0), 0);
+    $('totPoin').textContent = t;
+    $('statPoin').textContent = t === 100 ? '✓ tepat 100' : (t > 100 ? '✗ melebihi 100' : '✗ belum 100');
+    $('statPoin').className = t === 100 ? 'ok' : 'bad';
+  }
+
+  document.querySelectorAll('.dir, .lvl').forEach(el => el.addEventListener('change', refresh));
+  ['pI','pD','pN','pT'].forEach(id => $(id).addEventListener('input', refreshPoin));
+
+  function kirim() {
+    const err = [];
+    const kode = $('kode').value.trim();
+    if (!kode) err.push('Kode responden wajib diisi.');
+    const poin = ['pI','pD','pN','pT'].map(id => parseFloat($(id).value));
+    if (poin.some(isNaN)) err.push('Isi alokasi poin untuk keempat parameter.');
+    else if (poin.reduce((a, b) => a + b, 0) !== 100) err.push('Total alokasi poin harus tepat 100.');
+    const vals = PAIRS.map((_, k) => encode(k));
+    if (vals.some(v => v === null)) err.push('Lengkapi seluruh perbandingan berpasangan pada Bagian D.');
+    else {
+      const h = ahp(vals);
+      if (h.CR > 0.10) err.push(`CR = ${h.CR.toFixed(3).replace('.', ',')} melebihi 0,10. Tinjau kembali Bagian D.`);
+    }
+    const kel = ['s1','s2','s3','s4','s5'].map(id => $(id).value);
+    if (kel.some(k => !k)) err.push('Isi kelas untuk kelima skenario pada Bagian E.');
+    const box = $('err');
+    if (err.length) { box.innerHTML = err.map(e => '• ' + e).join('<br>'); box.style.display = 'block'; return null; }
+    box.style.display = 'none';
+
+    const h = ahp(vals);
+    const head = ['kode','bidang','pengalaman','institusi','poin_I','poin_D','poin_N','poin_T',
+      'p_ID','p_IN','p_IT','p_DN','p_DT','p_NT','w_I','w_D','w_N','w_T','lambda_maks','CI','CR',
+      'S1','S2','S3','S4','S5','catatan'];
+    const row = [
+      kode, $('bidang').value, $('pengalaman').value, $('institusi').value.trim(),
+      ...poin, ...vals,
+      ...h.w.map(x => x.toFixed(6)), h.lam.toFixed(6), h.CI.toFixed(6), h.CR.toFixed(6),
+      ...kel, $('catatan').value.replace(/[\r\n]+/g, ' ').replace(/"/g, '""')
+    ];
+    const csvRow = row.map(v => `"${String(v)}"`).join(',');
+    const csvHead = head.map(v => `"${v}"`).join(',');
+    return { head: csvHead, row: csvRow };
+  }
+
+  $('btnKirim').addEventListener('click', () => {
+    const out = kirim();
+    if (!out) return;
+    $('hasil').style.display = 'block';
+    $('pratinjau').textContent = out.head + '\n' + out.row;
+    $('hasil').scrollIntoView({ behavior: 'smooth' });
+  });
+
+  function unduh(content, name) {
+    const blob = new Blob(['﻿' + content], { type: 'text/csv;charset=utf-8' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = name;
+    document.body.appendChild(a); a.click(); a.remove();
+  }
+  $('btnUnduh').addEventListener('click', () => {
+    const out = kirim(); if (!out) return;
+    const kode = $('kode').value.trim().replace(/[^A-Za-z0-9_-]/g, '');
+    unduh(out.head + '\r\n' + out.row + '\r\n', `jawaban_${kode || 'responden'}.csv`);
+  });
+  $('btnSalin').addEventListener('click', () => {
+    const out = kirim(); if (!out) return;
+    navigator.clipboard.writeText(out.row).then(() => alert('Baris CSV disalin.'), () => alert('Gagal menyalin. Salin dari kotak pratinjau.'));
+  });
+  $('btnReset').addEventListener('click', () => {
+    if (!confirm('Kosongkan seluruh isian?')) return;
+    $('form').reset(); $('hasil').style.display = 'none'; $('err').style.display = 'none';
+    document.querySelectorAll('.dir, .lvl').forEach(el => el.value = '');
+    refresh(); refreshPoin();
+  });
+
+  refresh(); refreshPoin();
+})();
+</script>
+</body>
+</html>
